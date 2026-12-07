@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Knightline",
+  "version": "2.2.0",
+  "minimum_chrome_version": "109",
+  "description": "Offline chess engine overlay for chess.com and lichess.org: best-move arrows, evaluation bar and optional autoplay.",
+  "permissions": ["activeTab", "storage", "offscreen"],
+  "host_permissions": ["*://*.chess.com/*", "*://*.lichess.org/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*", "*://*.lichess.org/*"],
+      "js": ["content/page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.chess.com/*", "*://*.lichess.org/*"],
+      "js": [
+        "config.js",
+        "lib/chess.min.js",
+        "content/timing.js",
+        "content/click-bridge.js",
+        "content/position-utils.js",
+        "content/content.js",
+        "content/overlay.js"
+      ],
+      "css": ["content/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Knightline"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

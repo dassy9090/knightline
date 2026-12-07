@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Knightline</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="window">
+      <div class="titlebar">
+        <span class="titlebar-arrow">&#9660;</span>
+        <span class="titlebar-name">Knightline</span>
+        <span class="titlebar-version" id="version"></span>
+        <label class="check check-compact" title="Turn on/off all">
+          <input type="checkbox" data-setting="extensionEnabled" />
+          <span class="box"></span>
+        </label>
+      </div>
+
+      <div class="body">
+        <details class="header" open>
+          <summary>Engine</summary>
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" data-setting="analysisEnabled" />
+              <span class="box"></span>
+              <span>Overlay</span>
+            </label>
+            <span class="help" data-tip="Draws recommended arrows and evaluation bars on the board">(?)</span>
+            <button class="bind" data-bind="analysisEnabled"></button>
+          </div>
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" data-setting="autoMode" />
+              <span class="box"></span>
+              <span>Auto</span>
+            </label>
+            <span 
+              class="help"
+              data-tip="The engine calculates the best move within the given time and plays it at a random timing between 1.5 and 7 seconds"
+              >(?)</span
+            >
+            <button class="bind" data-bind="autoMode"></button>
+          </div>
+          <div class="group" id="level-group">
+            <div class="row">
+              <div class="radios level-radios">
+                <label class="radio"
+                  ><input type="radio" name="level" value="low" /><span class="dot"></span
+                  ><span>Low</span></label
+                >
+                <label class="radio"
+                  ><input type="radio" name="level" value="medium" /><span class="dot"></span
+                  ><span>Medium</span></label
+                >
+                <label class="radio"
+                  ><input type="radio" name="level" value="high" /><span class="dot"></span
+                  ><span>High</span></label
+                >
+                <label class="radio"
+                  ><input type="radio" name="level" value="extra" /><span class="dot"></span
+                  ><span>Extra</span></label
+                >
+                <label class="radio"
+                  ><input type="radio" name="level" value="max" /><span class="dot"></span
+                  ><span>Max</span></label
+                >
+              </div>
+            </div>
+            <div class="dim" id="level-text"></div>
+          </div>
+        </details>
+
+        <details class="header" open>
+          <summary>Autoplay</summary>
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" data-setting="autoplayEnabled" />
+              <span class="box"></span>
+              <span>Autoplay</span>
+            </label>
+            <span class="help" data-tip="Automatically play the best move">(?)</span>
+            <button class="bind" data-bind="autoplayEnabled"></button>
+          </div>
+          <div class="dim" id="auto-delay-note">Auto timing: 1500 ~ 7000 ms random</div>
+          <div class="group" id="delay-group">
+            <div class="row">
+              <label class="check">
+                <input type="checkbox" data-setting="autoplayVariationEnabled" />
+                <span class="box"></span>
+                <span>Jitter</span>
+              </label>
+              <span
+                class="help"
+                data-tip="Wait before playing the best move is randomly different between the minimum and maximum"
+                >(?)</span
+              >
+            </div>
+            <div id="jitter-delays">
+              <div class="row">
+                <div
+                  class="slider"
+                  data-setting="autoplayDelayMin"
+                  data-min="0"
+                  data-max="3000"
+                  data-step="50"
+                  data-unit="ms"
+                >
+                  <input type="range" /><span class="slider-value"></span>
+                </div>
+                <span class="widget-label">Min delay</span>
+              </div>
+              <div class="row">
+                <div
+                  class="slider"
+                  data-setting="autoplayDelayMax"
+                  data-min="0"
+                  data-max="10000"
+                  data-step="50"
+                  data-unit="ms"
+                >
+                  <input type="range" /><span class="slider-value"></span>
+                </div>
+                <span class="widget-label">Max delay</span>
+              </div>
+            </div>
+            <div class="row" id="fixed-delay">
+              <div
+                class="slider"
+                data-setting="autoplayDelay"
+                data-min="0"
+                data-max="5000"
+                data-step="50"
+                data-unit="ms"
+              >
+                <input type="range" /><span class="slider-value"></span>
+              </div>
+              <span class="widget-label">Delay</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="header" open>
+          <summary>Anti-detect</summary>
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" data-setting="antidetectEnabled" />
+              <span class="box"></span>
+              <span>AD</span>
+            </label>
+            <span
+              class="help"
+              data-tip="Sometimes play a shallowly calculated move, it is marked with a yellow arrow"
+              >(?)</span
+            >
+            <button class="bind" data-bind="antidetectEnabled"></button>
+          </div>
+          <div class="group" id="ad-group">
+            <div class="row">
+              <div
+                class="slider"
+                data-setting="antidetectIntervalMin"
+                data-min="1"
+                data-max="15"
+                data-step="1"
+                data-unit="moves"
+              >
+                <input type="range" /><span class="slider-value"></span>
+              </div>
+              <span class="widget-label">Min gap</span>
+            </div>
+            <div class="row">
+              <div
+                class="slider"
+                data-setting="antidetectIntervalMax"
+                data-min="2"
+                data-max="20"
+                data-step="1"
+                data-unit="moves"
+              >
+                <input type="range" /><span class="slider-value"></span>
+              </div>
+              <span class="widget-label">Max gap</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="header">
+          <summary>Status</summary>
+          <div class="kv">
+            <span class="dim">Engine</span><span>Knightline</span>
+          </div>
+          <div class="kv"><span class="dim">Board tab</span><span id="tab-status">-</span></div>
+          <div class="kv"><span class="dim">Board DOM</span><span id="dom-status">-</span></div>
+          <div class="separator"></div>
+        </details>
+      </div>
+
+      <div class="statusbar">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Ready</span>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
